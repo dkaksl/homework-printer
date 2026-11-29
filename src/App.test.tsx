@@ -63,3 +63,31 @@ test('a printout keeps its answers in the printed sheets history after the docum
   fireEvent.click(within(entry).getByRole('button', { name: 'Delete' }))
   expect(screen.getByText('Nothing has been printed yet.')).toBeInTheDocument()
 })
+
+test('starting a new worksheet asks first, then clears every section and resets the document settings', () => {
+  const confirm = jest.spyOn(window, 'confirm')
+  const { unmount } = render(<App />)
+  fireEvent.change(screen.getByLabelText('Difficulty'), { target: { value: 'hard' } })
+  fireEvent.change(screen.getByLabelText('Name and date'), { target: { value: 'none' } })
+  fireEvent.click(screen.getByRole('button', { name: /Column arithmetic/ }))
+  fireEvent.click(screen.getByTestId('preview'))
+  expect(screen.getByLabelText('Difficulty')).toHaveValue('hard')
+  const sectionTitle = () => within(screen.getByTestId('preview')).queryByText('1. Column arithmetic – addition')
+  expect(sectionTitle()).toBeInTheDocument()
+
+  confirm.mockReturnValueOnce(false)
+  fireEvent.click(screen.getByRole('button', { name: 'New worksheet' }))
+  expect(sectionTitle()).toBeInTheDocument()
+
+  confirm.mockReturnValueOnce(true)
+  fireEvent.click(screen.getByRole('button', { name: 'New worksheet' }))
+  expect(sectionTitle()).not.toBeInTheDocument()
+  expect(screen.getByLabelText('Difficulty')).toHaveValue('medium')
+  expect(screen.getByLabelText('Name and date')).toHaveValue('first-page')
+
+  unmount()
+  render(<App />)
+  expect(sectionTitle()).not.toBeInTheDocument()
+  expect(screen.getByLabelText('Difficulty')).toHaveValue('medium')
+  confirm.mockRestore()
+})

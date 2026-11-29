@@ -118,6 +118,9 @@ interface Dictionary {
   'Delete all': string
   'delete-all-confirm': string
   'Answer key': string
+  // New worksheet
+  'New worksheet': string
+  'new-worksheet-confirm': string
 }
 
 export const resources: Resources = {
@@ -282,7 +285,9 @@ export const resources: Resources = {
       'Open': 'Open',
       'Delete all': 'Delete all',
       'delete-all-confirm': 'Delete every printed sheet in the history?',
-      'Answer key': 'Answer key'
+      'Answer key': 'Answer key',
+      'New worksheet': 'New worksheet',
+      'new-worksheet-confirm': 'Start a new worksheet? This removes every section and resets the document settings.'
     }
   },
 
@@ -439,7 +444,9 @@ export const resources: Resources = {
       'Open': 'Öppna',
       'Delete all': 'Ta bort alla',
       'delete-all-confirm': 'Ta bort alla utskrivna blad i historiken?',
-      'Answer key': 'Facit'
+      'Answer key': 'Facit',
+      'New worksheet': 'Nytt arbetsblad',
+      'new-worksheet-confirm': 'Börja på ett nytt arbetsblad? Alla delar tas bort och dokumentinställningarna återställs.'
     }
   },
 
@@ -596,7 +603,9 @@ export const resources: Resources = {
       'Open': '打開',
       'Delete all': '全部刪除',
       'delete-all-confirm': '要刪除所有已列印的紀錄嗎？',
-      'Answer key': '答案'
+      'Answer key': '答案',
+      'New worksheet': '新練習單',
+      'new-worksheet-confirm': '要開始新的練習單嗎？所有部分都會被刪除，文件設定也會恢復預設。'
     }
   }
 }

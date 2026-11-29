@@ -2,7 +2,7 @@ import { getBlockDefinition } from '../blocks/registry'
 import { Difficulty } from '../difficulty'
 import { HeaderPlacement } from '../layout/page'
 import { randomSeed } from '../util/random'
-import { BlockDifficulty, BlockInstance, WorksheetDocument } from './types'
+import { BlockDifficulty, BlockInstance, emptyDocument, WorksheetDocument } from './types'
 
 export type DocumentAction =
   | { type: 'add'; blockType: string; index?: number; id?: string; seed?: number }
@@ -15,6 +15,7 @@ export type DocumentAction =
   | { type: 'set-header'; header: HeaderPlacement }
   | { type: 'randomize'; id: string }
   | { type: 'randomize-all' }
+  | { type: 'reset' }
 
 let idCounter = 0
 export const newBlockId = () => `b${Date.now().toString(36)}${(idCounter++).toString(36)}`
@@ -76,5 +77,7 @@ export const documentReducer = (
       return updateBlock(document, action.id, (b) => ({ ...b, seed: randomSeed() }))
     case 'randomize-all':
       return { ...document, blocks: document.blocks.map((b) => ({ ...b, seed: randomSeed() })) }
+    case 'reset':
+      return emptyDocument()
   }
 }
