@@ -124,6 +124,12 @@ export const Editor = () => {
     setSelectedId(id)
   }
 
+  const newWorksheet = () => {
+    if (!window.confirm(t('new-worksheet-confirm'))) return
+    dispatch({ type: 'reset' })
+    setSelectedId(null)
+  }
+
   const onDragStart = ({ active }: DragStartEvent) => {
     const id = String(active.id)
     const type = id.startsWith(PALETTE_PREFIX)
@@ -166,6 +172,9 @@ export const Editor = () => {
         <div className="toolbar">
           <button type="button" className="primary" onClick={print}>
             {t('Print')}
+          </button>
+          <button type="button" className="danger" onClick={newWorksheet}>
+            {t('New worksheet')}
           </button>
           <label className="checkbox">
             <input
