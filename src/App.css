@@ -754,6 +754,88 @@ label.checkbox {
   border-radius: 2mm;
 }
 
+/* Clocks */
+
+.clock-row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100%;
+}
+
+.clock-problem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.clock-problem .problem-number {
+  left: 2mm;
+  top: 0;
+}
+
+.clock-face {
+  flex: none;
+}
+
+.clock-face text {
+  font-family: inherit;
+  fill: #000;
+}
+
+.clock-lines {
+  width: 48mm;
+}
+
+.clock-line {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  gap: 2mm;
+  padding-bottom: 1mm;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.clock-given {
+  justify-content: center;
+}
+
+.clock-hint {
+  font-size: 11px;
+  color: #444;
+}
+
+.clock-blank {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  border-bottom: 1px solid #444;
+  min-height: 6mm;
+  align-items: flex-end;
+}
+
+.clock-line-digital-12 .clock-blank,
+.clock-line-digital-24 .clock-blank {
+  flex: none;
+  width: 20mm;
+  margin: 0 auto;
+}
+
+.clock-colon {
+  font-weight: bold;
+}
+
+.clock-example-answer {
+  font-style: italic;
+}
+
+.clock-example .problem-number {
+  font-style: italic;
+  font-weight: normal;
+}
+
 /* Full-page sheets */
 
 .full-page-sheet {

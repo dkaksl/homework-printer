@@ -109,6 +109,22 @@ interface Dictionary {
   // Number pyramid
   'Number Pyramid': string
   'number-pyramid-instruction': string
+  // Clock
+  Clock: string
+  'clock-read-instruction': string
+  'clock-draw-instruction': string
+  'clock-task': string
+  'clock-task-read': string
+  'clock-task-draw': string
+  'clock-formats': string
+  'clock-format-words': string
+  'clock-format-12': string
+  'clock-format-24': string
+  'clock-morning': string
+  'clock-afternoon': string
+  'clock-evening': string
+  'clock-example': string
+  'clock-with-example': string
   // Printed sheets
   'Printed sheets': string
   'printed-sheets-hint': string
@@ -277,6 +293,23 @@ export const resources: Resources = {
       'Number Pyramid': 'Number pyramid',
       'number-pyramid-instruction': 'Each box is the sum of the two boxes directly below it. Fill in the empty boxes.',
 
+      // ── Clock ──────────────────────────────────────────────────────────────
+      Clock: 'Clock',
+      'clock-read-instruction': 'Look at each clock and write the time it shows.',
+      'clock-draw-instruction': 'Draw the hour hand and the minute hand so each clock shows the time below it.',
+      'clock-task': 'Task',
+      'clock-task-read': 'Read the clock',
+      'clock-task-draw': 'Draw the hands',
+      'clock-formats': 'Time formats',
+      'clock-format-words': 'In words (half past three)',
+      'clock-format-12': 'Digital 12-hour (03:30)',
+      'clock-format-24': 'Digital 24-hour (15:30)',
+      'clock-morning': 'morning',
+      'clock-afternoon': 'afternoon',
+      'clock-evening': 'evening',
+      'clock-example': 'Example',
+      'clock-with-example': 'Start with a filled-in example',
+
       // ── Printed sheets ─────────────────────────────────────────────────────
       'Printed sheets': 'Printed sheets',
       'printed-sheets-hint': 'Every printout is kept here with its answers for {{days}} days, in this browser only. The number at the bottom of a printed page matches its entry.',
@@ -436,6 +469,23 @@ export const resources: Resources = {
       'Number Pyramid': 'Talpyramid',
       'number-pyramid-instruction': 'Varje ruta är summan av de två rutorna direkt under den. Fyll i de tomma rutorna.',
 
+      // ── Klockan ────────────────────────────────────────────────────────────
+      Clock: 'Klockan',
+      'clock-read-instruction': 'Titta på klockorna och skriv hur mycket klockan är.',
+      'clock-draw-instruction': 'Rita timvisaren och minutvisaren så att klockan visar tiden under den.',
+      'clock-task': 'Uppgift',
+      'clock-task-read': 'Läs av klockan',
+      'clock-task-draw': 'Rita visarna',
+      'clock-formats': 'Tidsformat',
+      'clock-format-words': 'Med ord (halv fyra)',
+      'clock-format-12': 'Digital 12-timmars (03:30)',
+      'clock-format-24': 'Digital 24-timmars (15:30)',
+      'clock-morning': 'förmiddag',
+      'clock-afternoon': 'eftermiddag',
+      'clock-evening': 'kväll',
+      'clock-example': 'Exempel',
+      'clock-with-example': 'Börja med ett ifyllt exempel',
+
       // ── Utskrivna blad ─────────────────────────────────────────────────────
       'Printed sheets': 'Utskrivna blad',
       'printed-sheets-hint': 'Varje utskrift sparas här med facit i {{days}} dagar, bara i den här webbläsaren. Numret längst ner på ett utskrivet blad visar vilken rad det hör till.',
@@ -594,6 +644,23 @@ export const resources: Resources = {
       // ── 數字金字塔 ─────────────────────────────────────────────────────────
       'Number Pyramid': '數字金字塔',
       'number-pyramid-instruction': '每一格都是正下方兩格的和。把空格填滿。',
+
+      // ── 時鐘 ────────────────────────────────────────────────────────────
+      Clock: '時鐘',
+      'clock-read-instruction': '看看每個時鐘，寫出它顯示的時間。',
+      'clock-draw-instruction': '畫出時針和分針，讓時鐘顯示下面的時間。',
+      'clock-task': '題目',
+      'clock-task-read': '看時鐘寫時間',
+      'clock-task-draw': '畫指針',
+      'clock-formats': '時間格式',
+      'clock-format-words': '國字（三點半）',
+      'clock-format-12': '數字 12 小時制（03:30）',
+      'clock-format-24': '數字 24 小時制（15:30）',
+      'clock-morning': '上午',
+      'clock-afternoon': '下午',
+      'clock-evening': '晚上',
+      'clock-example': '範例',
+      'clock-with-example': '先放一個填好的範例',
 
       // ── 已列印的練習單 ─────────────────────────────────────────────────────
       'Printed sheets': '已列印',
