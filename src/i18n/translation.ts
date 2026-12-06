@@ -467,7 +467,7 @@ export const resources: Resources = {
 
       // ── Klockan ────────────────────────────────────────────────────────────
       Clock: 'Klockan',
-      'clock-read-instruction': 'Titta på klockorna och skriv vad klockan är.',
+      'clock-read-instruction': 'Titta på klockorna och skriv hur mycket klockan är.',
       'clock-draw-instruction': 'Rita timvisaren och minutvisaren så att klockan visar tiden under den.',
       'clock-task': 'Uppgift',
       'clock-task-read': 'Läs av klockan',
