@@ -41,11 +41,11 @@ describe('clock block', () => {
   }
 
   test('reading the clock shows the hands and puts the times in the answer key only', () => {
-    const config: ClockConfig = { task: 'read', formats: ['words', 'digital-24'], count: 4 }
+    const config: ClockConfig = { task: 'read', formats: ['words', 'digital-24'], count: 4, withExample: false }
     const sheet = sheetFor(config, false)
     const key = sheetFor(config, true)
     expect(sheet.html.match(/data-testid="clock-hands"/g)).toHaveLength(4)
-    for (const problem of sheet.data) {
+    for (const problem of sheet.data.problems) {
       expect(sheet.html).not.toContain(problem.text.words)
       expect(sheet.html).not.toContain(problem.text['digital-24'])
       expect(key.html).toContain(problem.text.words)
@@ -54,11 +54,30 @@ describe('clock block', () => {
   })
 
   test('drawing the hands gives the times and draws the hands only in the answer key', () => {
-    const config: ClockConfig = { task: 'draw', formats: ['digital-12'], count: 4 }
+    const config: ClockConfig = { task: 'draw', formats: ['digital-12'], count: 4, withExample: false }
     const sheet = sheetFor(config, false)
     const key = sheetFor(config, true)
     expect(sheet.html).not.toContain('clock-hands')
     expect(key.html.match(/data-testid="clock-hands"/g)).toHaveLength(4)
-    for (const problem of sheet.data) expect(sheet.html).toContain(problem.text['digital-12'])
+    for (const problem of sheet.data.problems) expect(sheet.html).toContain(problem.text['digital-12'])
   })
+
+  test.each(['read', 'draw'] as const)(
+    'the %s example is filled in on the sheet, unnumbered, and leaves the problems as they were',
+    (task) => {
+      const config: ClockConfig = { task, formats: ['words', 'digital-24'], count: 4, withExample: true }
+      const withExample = sheetFor(config, false)
+      const without = sheetFor({ ...config, withExample: false }, false)
+      const example = withExample.data.example
+      expect(example).toBeDefined()
+      expect(withExample.data.problems).toEqual(without.data.problems)
+      expect(withExample.data.problems.map((p) => p.time)).not.toContainEqual(example?.time)
+      expect(withExample.html).toContain('clock-example')
+      expect(withExample.html).toContain(example?.text.words)
+      expect(withExample.html).toContain(example?.text['digital-24'])
+      expect(withExample.html.includes(`clock-${example?.period}`)).toBe(task === 'read')
+      expect(withExample.html.match(/data-testid="clock-hands"/g)).toHaveLength(task === 'read' ? 5 : 1)
+      expect(withExample.html.match(/class="problem-number">\d+\)/g)).toHaveLength(4)
+    }
+  )
 })

@@ -6,6 +6,7 @@ import {
   DayPeriod,
   formatTime,
   generateClockTimes,
+  generateExampleTime,
   TIME_FORMATS,
   TimeFormat
 } from '../problems/clock'
@@ -19,6 +20,8 @@ export interface ClockConfig {
   task: ClockTask
   formats: TimeFormat[]
   count: number
+  /** A filled-in clock before the problems that shows what an answer looks like. */
+  withExample: boolean
 }
 
 export interface ClockProblem {
@@ -26,6 +29,11 @@ export interface ClockProblem {
   period: DayPeriod
   /** Each format's text, made in the sheet's language when it's generated. */
   text: Record<TimeFormat, string>
+}
+
+export interface ClockData {
+  example?: ClockProblem
+  problems: ClockProblem[]
 }
 
 export const MAX_CLOCKS = 9
@@ -120,17 +128,21 @@ const AnswerLine = ({
   format,
   problem,
   showAnswers,
+  filledIn,
   t
 }: {
   format: TimeFormat
   problem: ClockProblem
   showAnswers: boolean
+  filledIn: boolean
   t: Translate
 }) => (
   <div className={`clock-line clock-line-${format}`} style={{ height: `${LINE_MM}mm` }}>
     {format === 'digital-24' && <span className="clock-hint">{t(PERIOD_KEYS[problem.period])}</span>}
     <span className="clock-blank">
-      {showAnswers ? (
+      {filledIn ? (
+        <span className="clock-example-answer">{problem.text[format]}</span>
+      ) : showAnswers ? (
         <span className="answer">{problem.text[format]}</span>
       ) : (
         format !== 'words' && <span className="clock-colon">:</span>
@@ -139,6 +151,7 @@ const AnswerLine = ({
   </div>
 )
 
+/** A numbered problem, or with number undefined the filled-in example. */
 const ClockView = ({
   config,
   problem,
@@ -148,25 +161,33 @@ const ClockView = ({
 }: {
   config: ClockConfig
   problem: ClockProblem
-  number: number
+  number?: number
   showAnswers: boolean
   t: Translate
 }) => {
   const formats = selectedFormats(config)
+  const isExample = number === undefined
   const hands =
-    config.task === 'read'
+    config.task === 'read' || isExample
       ? { time: problem.time, color: '#000' }
       : showAnswers
         ? { time: problem.time, color: ANSWER_COLOR }
         : undefined
   return (
-    <div className="clock-problem">
-      <span className="problem-number">{number})</span>
+    <div className={isExample ? 'clock-problem clock-example' : 'clock-problem'}>
+      <span className="problem-number">{isExample ? t('clock-example') : `${number})`}</span>
       <ClockFace hands={hands} />
       <div className="clock-lines" style={{ marginTop: `${LINES_GAP_MM}mm` }}>
         {formats.map((format) =>
           config.task === 'read' ? (
-            <AnswerLine key={format} format={format} problem={problem} showAnswers={showAnswers} t={t} />
+            <AnswerLine
+              key={format}
+              format={format}
+              problem={problem}
+              showAnswers={showAnswers}
+              filledIn={isExample}
+              t={t}
+            />
           ) : (
             <div key={format} className="clock-line clock-given" style={{ height: `${LINE_MM}mm` }}>
               {problem.text[format]}
@@ -194,6 +215,16 @@ const Settings = ({ config, onChange }: SettingsProps<ClockConfig>) => {
         selected={config.formats}
         onChange={(formats) => onChange({ ...config, formats })}
       />
+      <div className="field">
+        <label className="checkbox">
+          <input
+            type="checkbox"
+            checked={!!config.withExample}
+            onChange={(e) => onChange({ ...config, withExample: e.target.checked })}
+          />
+          {t('clock-with-example')}
+        </label>
+      </div>
       <NumberField
         label={t('Problems')}
         min={1}
@@ -205,48 +236,60 @@ const Settings = ({ config, onChange }: SettingsProps<ClockConfig>) => {
   )
 }
 
-export const clockBlock = defineBlock<ClockConfig, ClockProblem[]>({
+const toProblem = (time: ClockTime, lang: string): ClockProblem => ({
+  time,
+  period: dayPeriod(time),
+  text: Object.fromEntries(TIME_FORMATS.map((f) => [f, formatTime(time, f, lang)])) as Record<TimeFormat, string>
+})
+
+export const clockBlock = defineBlock<ClockConfig, ClockData>({
   type: 'clock',
   kind: 'flow',
   titleKey: 'Clock',
   icon: '🕒',
   hasDifficulty: true,
-  defaultConfig: () => ({ task: 'read', formats: ['words'], count: 6 }),
+  defaultConfig: () => ({ task: 'read', formats: ['words'], count: 6, withExample: true }),
   sampleConfigs: () => [
-    { task: 'read', formats: [...TIME_FORMATS], count: MAX_CLOCKS },
-    { task: 'draw', formats: [...TIME_FORMATS], count: MAX_CLOCKS },
-    { task: 'draw', formats: ['digital-24'], count: 1 }
+    { task: 'read', formats: [...TIME_FORMATS], count: MAX_CLOCKS, withExample: true },
+    { task: 'draw', formats: [...TIME_FORMATS], count: MAX_CLOCKS, withExample: true },
+    { task: 'draw', formats: ['digital-24'], count: 1, withExample: false }
   ],
-  generate: (config, { rng, difficulty, lang }) =>
-    generateClockTimes(rng, difficulty, config.count).map((time) => ({
-      time,
-      period: dayPeriod(time),
-      text: Object.fromEntries(TIME_FORMATS.map((f) => [f, formatTime(time, f, lang)])) as Record<
-        TimeFormat,
-        string
-      >
-    })),
-  problemCount: (problems) => problems.length,
-  layout: (config, problems, { sectionNumber, firstProblemNumber, t }) => {
+  generate: (config, { rng, difficulty, lang }) => {
+    const times = generateClockTimes(rng, difficulty, config.count)
+    // Drawn after the problems, so turning the example on or off keeps them as they were.
+    const example = config.withExample
+      ? generateExampleTime(rng, difficulty, times)
+      : undefined
+    return {
+      example: example && toProblem(example, lang),
+      problems: times.map((time) => toProblem(time, lang))
+    }
+  },
+  problemCount: ({ problems }) => problems.length,
+  layout: (config, { example, problems }, { sectionNumber, firstProblemNumber, t }) => {
     const heading = sectionHeadingUnit(
       'heading',
       `${sectionNumber}. ${t('Clock')}`,
       t(config.task === 'read' ? 'clock-read-instruction' : 'clock-draw-instruction')
     )
+    const clocks = [
+      ...(example ? [{ problem: example, number: undefined }] : []),
+      ...problems.map((problem, i) => ({ problem, number: firstProblemNumber + i }))
+    ]
     const rows: LayoutUnit[] = []
-    for (let start = 0; start < problems.length; start += CLOCKS_PER_ROW) {
-      const row = problems.slice(start, start + CLOCKS_PER_ROW)
+    for (let start = 0; start < clocks.length; start += CLOCKS_PER_ROW) {
+      const row = clocks.slice(start, start + CLOCKS_PER_ROW)
       rows.push({
         key: `clocks-${start}`,
         heightMm: clockRowHeightMm(config),
         render: ({ showAnswers }) => (
           <div className="clock-row" style={{ paddingTop: `${TOP_PADDING_MM}mm` }}>
-            {row.map((problem, i) => (
+            {row.map(({ problem, number }, i) => (
               <ClockView
                 key={i}
                 config={config}
                 problem={problem}
-                number={firstProblemNumber + start + i}
+                number={number}
                 showAnswers={showAnswers}
                 t={t}
               />

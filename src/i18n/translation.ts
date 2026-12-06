@@ -123,6 +123,8 @@ interface Dictionary {
   'clock-morning': string
   'clock-afternoon': string
   'clock-evening': string
+  'clock-example': string
+  'clock-with-example': string
   // Printed sheets
   'Printed sheets': string
   'printed-sheets-hint': string
@@ -305,6 +307,8 @@ export const resources: Resources = {
       'clock-morning': 'morning',
       'clock-afternoon': 'afternoon',
       'clock-evening': 'evening',
+      'clock-example': 'Example',
+      'clock-with-example': 'Start with a filled-in example',
 
       // ── Printed sheets ─────────────────────────────────────────────────────
       'Printed sheets': 'Printed sheets',
@@ -479,6 +483,8 @@ export const resources: Resources = {
       'clock-morning': 'förmiddag',
       'clock-afternoon': 'eftermiddag',
       'clock-evening': 'kväll',
+      'clock-example': 'Exempel',
+      'clock-with-example': 'Börja med ett ifyllt exempel',
 
       // ── Utskrivna blad ─────────────────────────────────────────────────────
       'Printed sheets': 'Utskrivna blad',
@@ -653,6 +659,8 @@ export const resources: Resources = {
       'clock-morning': '上午',
       'clock-afternoon': '下午',
       'clock-evening': '晚上',
+      'clock-example': '範例',
+      'clock-with-example': '先放一個填好的範例',
 
       // ── 已列印的練習單 ─────────────────────────────────────────────────────
       'Printed sheets': '已列印',

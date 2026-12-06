@@ -1,5 +1,5 @@
 import { Difficulty, DIFFICULTIES } from '../difficulty'
-import { Rng, shuffle } from '../util/random'
+import { pick, Rng, shuffle } from '../util/random'
 import { generateMatching } from './generate'
 
 export interface ClockTime {
@@ -45,6 +45,15 @@ export const generateClockTimes = (rng: Rng, difficulty: Difficulty, count: numb
     rng,
     (r) => shuffle(r, all).slice(0, count),
     (times) => times.filter((t) => classifyTime(t) === difficulty).length >= Math.ceil(count / 2)
+  )
+}
+
+/** A time for the filled-in example, at the level's step and different from every problem. */
+export const generateExampleTime = (rng: Rng, difficulty: Difficulty, problems: ClockTime[]): ClockTime => {
+  const taken = new Set(problems.map((t) => `${t.hour}:${t.minute}`))
+  return pick(
+    rng,
+    timesAtStep(CLOCK_STEP_MINUTES[difficulty]).filter((t) => !taken.has(`${t.hour}:${t.minute}`))
   )
 }
 

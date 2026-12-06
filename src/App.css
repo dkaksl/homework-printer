@@ -827,6 +827,15 @@ label.checkbox {
   font-weight: bold;
 }
 
+.clock-example-answer {
+  font-style: italic;
+}
+
+.clock-example .problem-number {
+  font-style: italic;
+  font-weight: normal;
+}
+
 /* Full-page sheets */
 
 .full-page-sheet {
