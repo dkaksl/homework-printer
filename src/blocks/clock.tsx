@@ -19,10 +19,14 @@ export type ClockTask = 'read' | 'draw'
 export interface ClockConfig {
   task: ClockTask
   formats: TimeFormat[]
+  /** Every clock in the block, the example included. */
   count: number
-  /** A filled-in clock before the problems that shows what an answer looks like. */
+  /** A filled-in first clock that shows what an answer looks like. */
   withExample: boolean
 }
+
+/** The example takes one of the block's clocks, but there's always at least one problem. */
+const problemCount = (config: ClockConfig) => Math.max(1, config.count - (config.withExample ? 1 : 0))
 
 export interface ClockProblem {
   time: ClockTime
@@ -220,14 +224,20 @@ const Settings = ({ config, onChange }: SettingsProps<ClockConfig>) => {
           <input
             type="checkbox"
             checked={!!config.withExample}
-            onChange={(e) => onChange({ ...config, withExample: e.target.checked })}
+            onChange={(e) =>
+              onChange({
+                ...config,
+                withExample: e.target.checked,
+                count: e.target.checked ? Math.max(2, config.count) : config.count
+              })
+            }
           />
           {t('clock-with-example')}
         </label>
       </div>
       <NumberField
         label={t('Problems')}
-        min={1}
+        min={config.withExample ? 2 : 1}
         max={MAX_CLOCKS}
         value={config.count}
         onChange={(count) => onChange({ ...config, count })}
@@ -255,8 +265,7 @@ export const clockBlock = defineBlock<ClockConfig, ClockData>({
     { task: 'draw', formats: ['digital-24'], count: 1, withExample: false }
   ],
   generate: (config, { rng, difficulty, lang }) => {
-    const times = generateClockTimes(rng, difficulty, config.count)
-    // Drawn after the problems, so turning the example on or off keeps them as they were.
+    const times = generateClockTimes(rng, difficulty, problemCount(config))
     const example = config.withExample
       ? generateExampleTime(rng, difficulty, times)
       : undefined

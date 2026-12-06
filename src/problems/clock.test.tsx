@@ -63,21 +63,20 @@ describe('clock block', () => {
   })
 
   test.each(['read', 'draw'] as const)(
-    'the %s example is filled in on the sheet, unnumbered, and leaves the problems as they were',
+    'the %s example is filled in on the sheet, unnumbered, and counts as one of the clocks',
     (task) => {
-      const config: ClockConfig = { task, formats: ['words', 'digital-24'], count: 4, withExample: true }
-      const withExample = sheetFor(config, false)
-      const without = sheetFor({ ...config, withExample: false }, false)
-      const example = withExample.data.example
+      const config: ClockConfig = { task, formats: ['words', 'digital-24'], count: 6, withExample: true }
+      const sheet = sheetFor(config, false)
+      const example = sheet.data.example
       expect(example).toBeDefined()
-      expect(withExample.data.problems).toEqual(without.data.problems)
-      expect(withExample.data.problems.map((p) => p.time)).not.toContainEqual(example?.time)
-      expect(withExample.html).toContain('clock-example')
-      expect(withExample.html).toContain(example?.text.words)
-      expect(withExample.html).toContain(example?.text['digital-24'])
-      expect(withExample.html.includes(`clock-${example?.period}`)).toBe(task === 'read')
-      expect(withExample.html.match(/data-testid="clock-hands"/g)).toHaveLength(task === 'read' ? 5 : 1)
-      expect(withExample.html.match(/class="problem-number">\d+\)/g)).toHaveLength(4)
+      expect(sheet.data.problems).toHaveLength(5)
+      expect(sheet.data.problems.map((p) => p.time)).not.toContainEqual(example?.time)
+      expect(sheet.html).toContain('clock-example')
+      expect(sheet.html).toContain(example?.text.words)
+      expect(sheet.html).toContain(example?.text['digital-24'])
+      expect(sheet.html.includes(`clock-${example?.period}`)).toBe(task === 'read')
+      expect(sheet.html.match(/data-testid="clock-hands"/g)).toHaveLength(task === 'read' ? 6 : 1)
+      expect(sheet.html.match(/class="problem-number">\d+\)/g)).toHaveLength(5)
     }
   )
 })
