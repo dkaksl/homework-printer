@@ -1,4 +1,5 @@
 import { backwardsBlock } from './backwards'
+import { clockBlock } from './clock'
 import { abcsBlock, zhuyinBlock } from './full-page/letters'
 import { mathsBlock } from './full-page/maths'
 import { wordProblemsBlock } from './full-page/word-problems'
@@ -15,6 +16,7 @@ export const BLOCKS: AnyBlockDefinition[] = [
   backwardsBlock,
   picturePuzzleBlock,
   numberPyramidBlock,
+  clockBlock,
   pageBreakBlock,
   mathsBlock,
   abcsBlock,

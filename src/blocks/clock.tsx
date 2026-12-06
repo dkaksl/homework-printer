@@ -1,0 +1,261 @@
+import { useT } from '../i18n/useT'
+import { LayoutUnit } from '../layout/page'
+import {
+  ClockTime,
+  dayPeriod,
+  DayPeriod,
+  formatTime,
+  generateClockTimes,
+  TIME_FORMATS,
+  TimeFormat
+} from '../problems/clock'
+import { CheckboxGroup, NumberField, SelectField } from './controls'
+import { sectionHeadingUnit } from './section'
+import { defineBlock, SettingsProps, Translate } from './types'
+
+export type ClockTask = 'read' | 'draw'
+
+export interface ClockConfig {
+  task: ClockTask
+  formats: TimeFormat[]
+  count: number
+}
+
+export interface ClockProblem {
+  time: ClockTime
+  period: DayPeriod
+  /** Each format's text, made in the sheet's language when it's generated. */
+  text: Record<TimeFormat, string>
+}
+
+export const MAX_CLOCKS = 9
+export const CLOCKS_PER_ROW = 3
+
+const TOP_PADDING_MM = 3
+const FACE_MM = 40
+const LINES_GAP_MM = 2
+const LINE_MM = 9
+const BOTTOM_GAP_MM = 3
+
+const ANSWER_COLOR = '#c62828'
+
+const TASK_OPTIONS: { value: ClockTask; key: string }[] = [
+  { value: 'read', key: 'clock-task-read' },
+  { value: 'draw', key: 'clock-task-draw' }
+]
+
+const FORMAT_LABEL_KEYS: Record<TimeFormat, string> = {
+  words: 'clock-format-words',
+  'digital-12': 'clock-format-12',
+  'digital-24': 'clock-format-24'
+}
+
+const PERIOD_KEYS: Record<DayPeriod, string> = {
+  morning: 'clock-morning',
+  afternoon: 'clock-afternoon',
+  evening: 'clock-evening'
+}
+
+const selectedFormats = (config: ClockConfig): TimeFormat[] =>
+  config.formats.length > 0 ? config.formats : ['words']
+
+export const clockRowHeightMm = (config: ClockConfig) =>
+  TOP_PADDING_MM + FACE_MM + LINES_GAP_MM + selectedFormats(config).length * LINE_MM + BOTTOM_GAP_MM
+
+const Hands = ({ time, color }: { time: ClockTime; color: string }) => {
+  const minuteAngle = time.minute * 6
+  const hourAngle = ((time.hour % 12) + time.minute / 60) * 30
+  return (
+    <g stroke={color} strokeLinecap="round" data-testid="clock-hands">
+      <line x1="0" y1="0" x2="0" y2="-24" strokeWidth="4" transform={`rotate(${hourAngle})`} />
+      <line x1="0" y1="0" x2="0" y2="-37" strokeWidth="2.2" transform={`rotate(${minuteAngle})`} />
+    </g>
+  )
+}
+
+/** Black on white with a tick for every minute, so it prints clearly in black and white. */
+const ClockFace = ({ hands }: { hands?: { time: ClockTime; color: string } }) => (
+  <svg
+    className="clock-face"
+    viewBox="-50 -50 100 100"
+    width={`${FACE_MM}mm`}
+    height={`${FACE_MM}mm`}
+    role="img"
+    aria-hidden="true"
+  >
+    <circle r="48" fill="#fff" stroke="#000" strokeWidth="1.8" />
+    {Array.from({ length: 60 }, (_, i) => (
+      <line
+        key={i}
+        x1="0"
+        y1={i % 5 === 0 ? -41 : -44}
+        x2="0"
+        y2="-47"
+        stroke="#000"
+        strokeWidth={i % 5 === 0 ? 1.8 : 0.7}
+        transform={`rotate(${i * 6})`}
+      />
+    ))}
+    {Array.from({ length: 12 }, (_, i) => {
+      const angle = ((i + 1) * Math.PI) / 6
+      return (
+        <text
+          key={i}
+          x={33 * Math.sin(angle)}
+          y={-33 * Math.cos(angle)}
+          fontSize="11"
+          textAnchor="middle"
+          dominantBaseline="central"
+        >
+          {i + 1}
+        </text>
+      )
+    })}
+    {hands && <Hands time={hands.time} color={hands.color} />}
+    <circle r="2.5" fill="#000" />
+  </svg>
+)
+
+const AnswerLine = ({
+  format,
+  problem,
+  showAnswers,
+  t
+}: {
+  format: TimeFormat
+  problem: ClockProblem
+  showAnswers: boolean
+  t: Translate
+}) => (
+  <div className={`clock-line clock-line-${format}`} style={{ height: `${LINE_MM}mm` }}>
+    {format === 'digital-24' && <span className="clock-hint">{t(PERIOD_KEYS[problem.period])}</span>}
+    <span className="clock-blank">
+      {showAnswers ? (
+        <span className="answer">{problem.text[format]}</span>
+      ) : (
+        format !== 'words' && <span className="clock-colon">:</span>
+      )}
+    </span>
+  </div>
+)
+
+const ClockView = ({
+  config,
+  problem,
+  number,
+  showAnswers,
+  t
+}: {
+  config: ClockConfig
+  problem: ClockProblem
+  number: number
+  showAnswers: boolean
+  t: Translate
+}) => {
+  const formats = selectedFormats(config)
+  const hands =
+    config.task === 'read'
+      ? { time: problem.time, color: '#000' }
+      : showAnswers
+        ? { time: problem.time, color: ANSWER_COLOR }
+        : undefined
+  return (
+    <div className="clock-problem">
+      <span className="problem-number">{number})</span>
+      <ClockFace hands={hands} />
+      <div className="clock-lines" style={{ marginTop: `${LINES_GAP_MM}mm` }}>
+        {formats.map((format) =>
+          config.task === 'read' ? (
+            <AnswerLine key={format} format={format} problem={problem} showAnswers={showAnswers} t={t} />
+          ) : (
+            <div key={format} className="clock-line clock-given" style={{ height: `${LINE_MM}mm` }}>
+              {problem.text[format]}
+            </div>
+          )
+        )}
+      </div>
+    </div>
+  )
+}
+
+const Settings = ({ config, onChange }: SettingsProps<ClockConfig>) => {
+  const { t } = useT()
+  return (
+    <>
+      <SelectField<ClockTask>
+        label={t('clock-task')}
+        options={TASK_OPTIONS.map((o) => ({ value: o.value, label: t(o.key) }))}
+        value={config.task}
+        onChange={(task) => onChange({ ...config, task })}
+      />
+      <CheckboxGroup
+        label={t('clock-formats')}
+        options={TIME_FORMATS.map((f) => ({ value: f, label: t(FORMAT_LABEL_KEYS[f]) }))}
+        selected={config.formats}
+        onChange={(formats) => onChange({ ...config, formats })}
+      />
+      <NumberField
+        label={t('Problems')}
+        min={1}
+        max={MAX_CLOCKS}
+        value={config.count}
+        onChange={(count) => onChange({ ...config, count })}
+      />
+    </>
+  )
+}
+
+export const clockBlock = defineBlock<ClockConfig, ClockProblem[]>({
+  type: 'clock',
+  kind: 'flow',
+  titleKey: 'Clock',
+  icon: '🕒',
+  hasDifficulty: true,
+  defaultConfig: () => ({ task: 'read', formats: ['words'], count: 6 }),
+  sampleConfigs: () => [
+    { task: 'read', formats: [...TIME_FORMATS], count: MAX_CLOCKS },
+    { task: 'draw', formats: [...TIME_FORMATS], count: MAX_CLOCKS },
+    { task: 'draw', formats: ['digital-24'], count: 1 }
+  ],
+  generate: (config, { rng, difficulty, lang }) =>
+    generateClockTimes(rng, difficulty, config.count).map((time) => ({
+      time,
+      period: dayPeriod(time),
+      text: Object.fromEntries(TIME_FORMATS.map((f) => [f, formatTime(time, f, lang)])) as Record<
+        TimeFormat,
+        string
+      >
+    })),
+  problemCount: (problems) => problems.length,
+  layout: (config, problems, { sectionNumber, firstProblemNumber, t }) => {
+    const heading = sectionHeadingUnit(
+      'heading',
+      `${sectionNumber}. ${t('Clock')}`,
+      t(config.task === 'read' ? 'clock-read-instruction' : 'clock-draw-instruction')
+    )
+    const rows: LayoutUnit[] = []
+    for (let start = 0; start < problems.length; start += CLOCKS_PER_ROW) {
+      const row = problems.slice(start, start + CLOCKS_PER_ROW)
+      rows.push({
+        key: `clocks-${start}`,
+        heightMm: clockRowHeightMm(config),
+        render: ({ showAnswers }) => (
+          <div className="clock-row" style={{ paddingTop: `${TOP_PADDING_MM}mm` }}>
+            {row.map((problem, i) => (
+              <ClockView
+                key={i}
+                config={config}
+                problem={problem}
+                number={firstProblemNumber + start + i}
+                showAnswers={showAnswers}
+                t={t}
+              />
+            ))}
+          </div>
+        )
+      })
+    }
+    return [heading, ...rows]
+  },
+  Settings
+})
