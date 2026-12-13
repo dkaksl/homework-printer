@@ -836,6 +836,107 @@ label.checkbox {
   font-weight: normal;
 }
 
+/* Missing numbers */
+
+.mn-row {
+  display: flex;
+  height: 100%;
+}
+
+.mn-problem {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  padding-left: 10mm;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.mn-problem .problem-number {
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.mn-box {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1f2a30;
+}
+
+/* Number lines */
+
+.nl-problem {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.nl-problem .problem-number {
+  top: 4mm;
+  line-height: 8mm;
+}
+
+.nl-line {
+  position: relative;
+}
+
+.nl-line svg {
+  display: block;
+}
+
+.nl-label,
+.nl-box {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.nl-box {
+  border: 1px solid #1f2a30;
+}
+
+/* Multiplication tables */
+
+.tt-problem {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.tt-problem .problem-number {
+  top: 3mm;
+  line-height: 10mm;
+}
+
+.tt-grid {
+  display: grid;
+  width: fit-content;
+}
+
+.tt-cell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: 1px solid #1f2a30;
+  outline-offset: -0.5px;
+  font-size: 16px;
+}
+
+.tt-header {
+  font-weight: bold;
+  background: #e8e8e8;
+}
+
 /* Full-page sheets */
 
 .full-page-sheet {
