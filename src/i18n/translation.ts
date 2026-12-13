@@ -125,6 +125,16 @@ interface Dictionary {
   'clock-evening': string
   'clock-example': string
   'clock-with-example': string
+  // Missing number
+  'Missing Number': string
+  'missing-number-instruction': string
+  // Number line
+  'Number Line': string
+  'number-line-instruction': string
+  // Multiplication table
+  'Multiplication Table': string
+  'times-table-instruction': string
+  'times-table-tables': string
   // Printed sheets
   'Printed sheets': string
   'printed-sheets-hint': string
@@ -310,6 +320,19 @@ export const resources: Resources = {
       'clock-example': 'Example',
       'clock-with-example': 'Start with a filled-in example',
 
+      // ── Missing number ─────────────────────────────────────────────────────
+      'Missing Number': 'Missing number',
+      'missing-number-instruction': 'Write the missing number in each box.',
+
+      // ── Number line ────────────────────────────────────────────────────────
+      'Number Line': 'Number line',
+      'number-line-instruction': 'The marks are evenly spaced. Write the missing numbers in the boxes.',
+
+      // ── Multiplication table ───────────────────────────────────────────────
+      'Multiplication Table': 'Multiplication table',
+      'times-table-instruction': 'Multiply the number at the start of each row by the number at the top of each column, and write the answer in the box.',
+      'times-table-tables': 'Included tables',
+
       // ── Printed sheets ─────────────────────────────────────────────────────
       'Printed sheets': 'Printed sheets',
       'printed-sheets-hint': 'Every printout is kept here with its answers for {{days}} days, in this browser only. The number at the bottom of a printed page matches its entry.',
@@ -486,6 +509,19 @@ export const resources: Resources = {
       'clock-example': 'Exempel',
       'clock-with-example': 'Börja med ett ifyllt exempel',
 
+      // ── Tom ruta ───────────────────────────────────────────────────────────
+      'Missing Number': 'Tom ruta',
+      'missing-number-instruction': 'Skriv talet som fattas i rutan.',
+
+      // ── Tallinje ───────────────────────────────────────────────────────────
+      'Number Line': 'Tallinje',
+      'number-line-instruction': 'Strecken sitter lika långt ifrån varandra. Skriv talen som fattas i rutorna.',
+
+      // ── Multiplikationstabell ──────────────────────────────────────────────
+      'Multiplication Table': 'Multiplikationstabell',
+      'times-table-instruction': 'Multiplicera talet först i raden med talet överst i kolumnen och skriv svaret i rutan.',
+      'times-table-tables': 'Tabeller som ingår',
+
       // ── Utskrivna blad ─────────────────────────────────────────────────────
       'Printed sheets': 'Utskrivna blad',
       'printed-sheets-hint': 'Varje utskrift sparas här med facit i {{days}} dagar, bara i den här webbläsaren. Numret längst ner på ett utskrivet blad visar vilken rad det hör till.',
@@ -661,6 +697,19 @@ export const resources: Resources = {
       'clock-evening': '晚上',
       'clock-example': '範例',
       'clock-with-example': '先放一個填好的範例',
+
+      // ── 填空格 ───────────────────────────────────────────────────────────
+      'Missing Number': '填空格',
+      'missing-number-instruction': '在每個空格裡填入缺少的數字。',
+
+      // ── 數線 ─────────────────────────────────────────────────────────────
+      'Number Line': '數線',
+      'number-line-instruction': '刻度之間的距離都一樣。把缺少的數字寫在格子裡。',
+
+      // ── 乘法表 ───────────────────────────────────────────────────────────
+      'Multiplication Table': '乘法表',
+      'times-table-instruction': '把每一列最左邊的數乘以每一行最上面的數，把答案寫在格子裡。',
+      'times-table-tables': '包含的乘法表',
 
       // ── 已列印的練習單 ─────────────────────────────────────────────────────
       'Printed sheets': '已列印',

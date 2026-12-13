@@ -4,9 +4,12 @@ import { abcsBlock, zhuyinBlock } from './full-page/letters'
 import { mathsBlock } from './full-page/maths'
 import { wordProblemsBlock } from './full-page/word-problems'
 import { nounsBlock, verbsBlock } from './full-page/words'
+import { missingNumberBlock } from './missing'
+import { numberLineBlock } from './numberline'
 import { pageBreakBlock } from './page-break'
 import { picturePuzzleBlock } from './pictures'
 import { numberPyramidBlock } from './pyramid'
+import { timesTableBlock } from './timestable'
 import { AnyBlockDefinition } from './types'
 import { uppstallningBlock } from './uppstallning'
 
@@ -17,6 +20,9 @@ export const BLOCKS: AnyBlockDefinition[] = [
   picturePuzzleBlock,
   numberPyramidBlock,
   clockBlock,
+  missingNumberBlock,
+  numberLineBlock,
+  timesTableBlock,
   pageBreakBlock,
   mathsBlock,
   abcsBlock,
